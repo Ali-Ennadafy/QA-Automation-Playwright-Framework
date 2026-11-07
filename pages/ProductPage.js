@@ -44,17 +44,26 @@ export class ProductPage {
         await this.addToCartButton.click();
     }
 
+    
     async openShoppingCart() {
-        await this.shoppingCartLink.waitFor({ state: 'visible' });
+        await this.shoppingCartLink.waitFor({
+            state: 'visible'
+        });
 
+        // Close notification if it is visible
         if (await this.notificationCloseButton.isVisible()) {
             await this.notificationCloseButton.click();
+
+            await this.successNotification.waitFor({
+                state: 'hidden'
+            });
         }
 
         await this.shoppingCartLink.click();
 
         await this.page.waitForURL(/\/cart(?:\?.*)?$/);
     }
+
     async clickAddToWishlist() {
         await this.addToWishlistButton.click();
     }

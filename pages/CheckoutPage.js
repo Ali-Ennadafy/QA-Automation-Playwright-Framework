@@ -1,4 +1,3 @@
-
 const { expect } = require('@playwright/test');
 
 export class CheckoutPage {
@@ -111,7 +110,7 @@ export class CheckoutPage {
         console.log('Shipping method section loaded.');
     }
 
-    // Shipping method
+    
     async selectShippingMethod() {
         console.log('Selecting Ground shipping...');
 
@@ -123,10 +122,14 @@ export class CheckoutPage {
 
         await this.shippingContinueButton.click();
 
-        await this.page.waitForURL(/#opc-payment_method/);
+        // Wait until the payment method step is ready
+        await expect(this.checkMoneyOrder).toBeVisible({
+            timeout: 15000
+        });
 
         console.log('Shipping method selected.');
     }
+
 
     // Payment method
     async selectPaymentMethod() {
