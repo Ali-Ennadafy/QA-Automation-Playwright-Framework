@@ -107,6 +107,7 @@ The recording will be added after capturing a real execution from the local envi
 The framework is designed to separate test scenarios from reusable page interactions and supporting infrastructure.
 
 ```text
+
 QA-Automation-Playwright-Framework/
 │
 ├── .github/
@@ -115,9 +116,6 @@ QA-Automation-Playwright-Framework/
 │
 ├── .vscode/
 │   └── settings.json
-│
-├── Automation-Architecture/
-│   └── automation-architecture.md
 │
 ├── product-discovery/
 │   ├── actors.md
@@ -134,32 +132,36 @@ QA-Automation-Playwright-Framework/
 │   ├── Requirements Baseline.md
 │   └── Requirements Template.md
 │
-├── Test_Design/
-│   └── Test_Design.md
-│
 ├── Test_Strategy/
 │   └── Test-strategy.md
 │
-├── node_modules/
+├── Test_Design/
+│   └── Test_Design.md
 │
-├── nopcommerce-environment/
-│   ├── db/
-│   │   └── appsettings.json
-│   ├── nop.bak
-│   └── docker-compose.yml
+├── Automation-Architecture/
+│   └── automation-architecture.md
 │
 ├── Pages/
-│   ├── CartPage.js
 │   ├── HomePage.js
 │   ├── LoginPage.js
-│   ├── ProductPage.js
 │   ├── RegistrationPage.js
+│   ├── ProductPage.js
 │   ├── SearchPage.js
-│   └── WishlistPage.js
+│   ├── CartPage.js
+│   ├── WishlistPage.js
+│   ├── CheckoutPage.js
+│   └── AccountPage.js
 │
-├── test-data/
+├── components/
 │
-├── test-results/
+├── api/
+│   ├── clients/
+│   ├── schemas/
+│   └── helpers/
+│
+├── fixtures/
+│   ├── ui.fixture.js
+│   └── api.fixture.js
 │
 ├── tests/
 │   ├── ui/
@@ -169,22 +171,47 @@ QA-Automation-Playwright-Framework/
 │   │   ├── LoginTest.spec.js
 │   │   ├── ProductTest.spec.js
 │   │   ├── RegistrationTest.spec.js
-│   │   └── SearchTest.spec.js
-│   │   └── WishlistTest.spec.js
+│   │   ├── SearchTest.spec.js
+│   │   ├── WishlistTest.spec.js
+│   │   └── checkout/
 │   │
-│   └── api/             
+│   └── api/
+│       ├── products/
+│       ├── categories/
+│       ├── manufacturers/
+│       ├── customers/
+│       ├── logs/
+│       ├── orders/
+│       └── shipments/
 │
+├── test-data/
+│   ├── ui/
+│   └── api/
+│
+├── utils/
+│
+├── docs/
+│   └── api/
+│       ├── API-Test-Cases.md
+│       └── API-Exploration-Findings.md
+│
+├── nopcommerce-environment/
+│   ├── db/
+│   │   └── appsettings.json
+│   ├── nop.bak
+│   └── docker-compose.yml
+│
+├── test-results/
 ├── playwright-report/
-├── screenshots/         
-├── videos/              
-├── traces/              
-├── components/          
-├── utils/               
+├── screenshots/
+├── videos/
+├── traces/
 │
 ├── .gitignore
+├── .env.example
+├── playwright.config.js
 ├── package.json
 ├── package-lock.json
-├── playwright.config.js
 └── README.md
 
 
