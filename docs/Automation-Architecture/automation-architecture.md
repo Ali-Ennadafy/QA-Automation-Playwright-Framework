@@ -13,6 +13,7 @@ The framework supports both UI and API automation.
 ## 2. Project Structure
 
 ```text
+
 QA-Automation-Playwright-Framework/
 │
 ├── tests/
@@ -23,13 +24,17 @@ QA-Automation-Playwright-Framework/
 │   │   ├── search/
 │   │   ├── cart/
 │   │   ├── checkout/
-│   │   └── account/
+│   │   ├── account/
 │   │   └── wishlist/
 │   │
 │   └── api/
-│       ├── users/
 │       ├── products/
-│       └── orders/
+│       ├── categories/
+│       ├── manufacturers/
+│       ├── customers/
+│       ├── logs/
+│       ├── orders/
+│       └── shipments/
 │
 ├── pages/
 │   ├── LoginPage.js
@@ -38,7 +43,7 @@ QA-Automation-Playwright-Framework/
 │   ├── SearchPage.js
 │   ├── CartPage.js
 │   ├── CheckoutPage.js
-│ └── AccountPage.js
+│   ├── AccountPage.js
 │   └── WishlistPage.js
 │
 ├── components/
@@ -48,20 +53,42 @@ QA-Automation-Playwright-Framework/
 │   ├── ProductCard.js
 │   └── CartSummary.js
 │
-├── fixtures/
-│   ├── test.js
-│   ├── auth.fixture.js
-│   └── api.fixture.js
-│
 ├── api/
 │   ├── clients/
+│   │   ├── ApiClient.js
+│   │   ├── ProductsClient.js
+│   │   ├── CategoriesClient.js
+│   │   ├── ManufacturersClient.js
+│   │   ├── CustomersClient.js
+│   │   ├── OrdersClient.js
+│   │   ├── LogsClient.js
+│   │   └── ShipmentsClient.js
+│   │
 │   ├── schemas/
+│   │   ├── products/
+│   │   ├── categories/
+│   │   ├── customers/
+│   │   └── orders/
+│   │
 │   └── helpers/
+│       ├── response.helper.js
+│       └── query.helper.js
+│
+├── fixtures/
+│   ├── ui.fixture.js
+│   ├── api.fixture.js
+│   └── auth.fixture.js
 │
 ├── test-data/
-│   ├── users/
-│   ├── products/
-│   └── checkout/
+│   ├── ui/
+│   │   ├── users/
+│   │   ├── products/
+│   │   └── checkout/
+│   │
+│   └── api/
+│       ├── products/
+│       ├── customers/
+│       └── orders/
 │
 ├── config/
 │   ├── config.js
@@ -80,9 +107,12 @@ QA-Automation-Playwright-Framework/
 │
 ├── docs/
 │   ├── Requirements/
-│   ├── Test_Strategy/
-│   ├── Test_Design/
-│   └── Automation-Architecture/
+│   ├── Test-Strategy/
+│   ├── Test-Design/
+│   ├── Automation-Architecture/
+│   └── api/
+│       ├── API-Test-Cases.md
+│       └── API-Exploration-Findings.md
 │
 ├── .github/
 │   └── workflows/
@@ -90,8 +120,8 @@ QA-Automation-Playwright-Framework/
 │       ├── regression.yml
 │       └── scheduled.yml
 │
-├── playwright.config.js
 ├── docker/
+├── playwright.config.js
 ├── package.json
 ├── package-lock.json
 ├── .env.example
