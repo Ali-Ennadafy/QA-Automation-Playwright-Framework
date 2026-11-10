@@ -22,17 +22,27 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testMatch: '**/UI/**/*.spec.js',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testMatch: '**/UI/**/*.spec.js',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testMatch: '**/UI/**/*.spec.js',
       use: { ...devices['Desktop Safari'] },
+    },
+
+    {
+      name: 'api',
+      testMatch: '**/API/**/*.spec.js',
+      timeout : 120000,
+      use: {},
     },
   ],
 });
