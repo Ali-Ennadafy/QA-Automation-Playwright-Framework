@@ -1,0 +1,36 @@
+services:
+  nopcommerce_database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: nopcommerce_ci_database
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?MSSQL_SA_PASSWORD secret is required}"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    volumes:
+      - ci_sql_data:/var/opt/mssql
+    restart: unless-stopped
+
+  nopcommerce_web:
+    image: nopcommerceteam/nopcommerce@sha256:a4043d78041cdf4aa7c2a68dea613212ba5841cf3a05b23ac0240ae258906a79
+    container_name: nopcommerce_ci_web
+    ports:
+      - "8081:80"
+    environment:
+      ConnectionStrings__ConnectionString: "Data Source=nopcommerce_database;Initial Catalog=nopcommerce_ci_ready;Integrated Security=False;Persist Security Info=False;User ID=sa;Password=${MSSQL_SA_PASSWORD};Trust Server Certificate=True"
+    depends_on:
+      nopcommerce_database:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  ci_sql_data:
+
+

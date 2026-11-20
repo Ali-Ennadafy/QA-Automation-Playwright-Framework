@@ -5,8 +5,6 @@ services:
     container_name: nopcommerce_web
     ports:
       - "8080:80"
-    volumes:
-      - ./db/appsettings.json:/app/App_Data/appsettings.json
     environment:
       ConnectionStrings__ConnectionString: "Data Source=nopcommerce_database;Initial Catalog=nopcommerce;Integrated Security=False;Persist Security Info=False;User ID=sa;Password=${MSSQL_SA_PASSWORD};Trust Server Certificate=True"
     depends_on:

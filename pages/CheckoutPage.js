@@ -60,23 +60,20 @@ export class CheckoutPage {
                 exact: true
             });
 
+        this.confirmOrderSection = page.locator(
+            '#checkout-step-confirm-order'
+        );
+
         // Order success locators
         this.orderSuccessMessage = page.getByText(
             'Your order has been successfully processed!'
         );
 
         this.orderNumber = page.locator('.order-number');
-
-        // Confirm order section
-        this.confirmOrderSection = page.locator(
-            '#checkout-step-confirm-order'
-        );
     }
 
     // Billing address
     async fillBillingAddress() {
-        console.log('Filling billing address...');
-
         await this.firstNameInput.fill('Ali');
         await this.lastNameInput.fill('Test');
         await this.emailInput.fill('ali.qa.automation@example.com');
@@ -88,13 +85,10 @@ export class CheckoutPage {
         await this.address1Input.fill('Test Address');
         await this.zipPostalCodeInput.fill('46000');
         await this.phoneNumberInput.fill('0612345678');
-
-        console.log('Billing address completed.');
     }
 
+    // Continue from billing address
     async continueFromBillingAddress() {
-        console.log('Submitting billing address...');
-
         await this.billingContinueButton.waitFor({
             state: 'visible'
         });
@@ -103,38 +97,28 @@ export class CheckoutPage {
 
         await this.page.waitForURL(/#opc-shipping_method/);
 
-        await this.shippingMethodSection.waitFor({
-            state: 'visible'
+        await expect(this.shippingMethodSection).toBeVisible({
+            timeout: 15000
         });
-
-        console.log('Shipping method section loaded.');
     }
 
-    
+    // Shipping method
     async selectShippingMethod() {
-        console.log('Selecting Ground shipping...');
-
-        await this.shippingMethodSection.waitFor({
-            state: 'visible'
+        await expect(this.shippingMethodSection).toBeVisible({
+            timeout: 15000
         });
 
         await this.groundShipping.check();
 
         await this.shippingContinueButton.click();
 
-        // Wait until the payment method step is ready
         await expect(this.checkMoneyOrder).toBeVisible({
             timeout: 15000
         });
-
-        console.log('Shipping method selected.');
     }
-
 
     // Payment method
     async selectPaymentMethod() {
-        console.log('Selecting Check / Money Order...');
-
         await this.checkMoneyOrder.check();
 
         await expect(this.paymentMethodContinueButton).toBeEnabled();
@@ -147,14 +131,10 @@ export class CheckoutPage {
         });
 
         await expect(this.paymentInfoContinueButton).toBeEnabled();
-
-        console.log('Payment method selected.');
     }
 
     // Payment information
     async continueFromPaymentInfo() {
-        console.log('Submitting payment information...');
-
         await this.paymentInfoContinueButton.waitFor({
             state: 'visible',
             timeout: 15000
@@ -167,12 +147,17 @@ export class CheckoutPage {
         await this.page.waitForURL(/#opc-confirm_order/);
 
         await expect(this.confirmOrderSection).toBeVisible();
-
-        console.log('Confirm Order section loaded.');
     }
 
     // Confirm order
     async confirmOrder() {
-        await this.confirmOrderButton.click();
+        await expect(this.confirmOrderButton).toBeEnabled();
+
+        await Promise.all([
+            this.page.waitForURL(/\/checkout\/completed(?:\?.*)?$/, {
+                timeout: 30000
+            }),
+            this.confirmOrderButton.click()
+        ]);
     }
 }

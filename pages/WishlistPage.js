@@ -1,4 +1,3 @@
-
 export class WishlistPage {
     constructor(page) {
         this.page = page;

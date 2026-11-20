@@ -6,3 +6,13 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+.env
+
+nopcommerce-environment/db/nop.bak
+
+# Local nopCommerce configuration
+/nopcommerce-environment/db/appsettings.json
+
+# Temporary Docker Compose backups
+nopcommerce-environment/*.pre-*

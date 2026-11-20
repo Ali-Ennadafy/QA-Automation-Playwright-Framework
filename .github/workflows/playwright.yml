@@ -1,5 +1,4 @@
-
-name: Playwright Tests
+﻿name: Playwright Tests
 
 on:
   push:
@@ -11,6 +10,9 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      MSSQL_SA_PASSWORD: ${{ secrets.MSSQL_SA_PASSWORD }}
+      BASE_URL: http://localhost:8081
 
     steps:
       - uses: actions/checkout@v4
@@ -25,21 +27,41 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      - name: Start SQL Server
+      - name: Download encrypted database backup
+        shell: bash
         run: |
-          docker compose -f nopcommerce-environment/docker-compose.yml up -d nopcommerce_database
+          mkdir -p "$RUNNER_TEMP/nopcommerce-backup"
 
-      - name: Wait for SQL Server
+          curl --fail --location --silent --show-error \
+            "https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework/releases/download/v1.0.0-ci-backup/nop.bak.enc" \
+            --output "$RUNNER_TEMP/nopcommerce-backup/nop.bak.enc"
+
+          echo "420ee4cfb39ae32d4c9cebba377f7478ec169596b26e76dd348ee62dea8399ac  $RUNNER_TEMP/nopcommerce-backup/nop.bak.enc" \
+            | sha256sum --check
+
+      - name: Decrypt database backup
+        env:
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: |
+          node .github/scripts/decrypt-backup.js \
+            "$RUNNER_TEMP/nopcommerce-backup/nop.bak.enc" \
+            "$RUNNER_TEMP/nopcommerce-backup/nop.bak"
+
+      - name: Start CI SQL Server
+        run: |
+          docker compose -f nopcommerce-environment/docker-compose.ci.yml up -d nopcommerce_database
+
+      - name: Wait for CI SQL Server
         shell: bash
         run: |
           ready=false
 
           for i in {1..36}; do
-            if docker exec nopcommerce_database \
+            if docker exec nopcommerce_ci_database \
               /opt/mssql-tools18/bin/sqlcmd \
               -S localhost \
               -U sa \
-              -P 'NopCommerce_DB_Password123!' \
+              -P "$MSSQL_SA_PASSWORD" \
               -C -Q "SELECT 1"; then
               ready=true
               break
@@ -51,39 +73,38 @@ jobs:
 
           if [ "$ready" != "true" ]; then
             echo "SQL Server did not become ready."
-            docker logs nopcommerce_database
+            docker logs nopcommerce_ci_database
             exit 1
           fi
 
-      - name: Restore database
+      - name: Restore CI database
+        shell: bash
         run: |
-          test -f nopcommerce-environment/db/nop.bak
-
           docker cp \
-            nopcommerce-environment/db/nop.bak \
-            nopcommerce_database:/var/opt/mssql/data/nop.bak
+            "$RUNNER_TEMP/nopcommerce-backup/nop.bak" \
+            nopcommerce_ci_database:/var/opt/mssql/data/nop.bak
 
-          docker exec nopcommerce_database \
+          docker exec nopcommerce_ci_database \
             /opt/mssql-tools18/bin/sqlcmd \
             -S localhost \
             -U sa \
-            -P 'NopCommerce_DB_Password123!' \
+            -P "$MSSQL_SA_PASSWORD" \
             -C -b \
-            -Q "RESTORE DATABASE [nopcommerce] FROM DISK='/var/opt/mssql/data/nop.bak' WITH REPLACE"
+            -Q "RESTORE DATABASE [nopcommerce_ci_ready] FROM DISK='/var/opt/mssql/data/nop.bak' WITH REPLACE"
 
-      - name: Start nopCommerce
+      - name: Start CI nopCommerce
         run: |
-          docker compose -f nopcommerce-environment/docker-compose.yml up -d nopcommerce_web
-          docker compose -f nopcommerce-environment/docker-compose.yml ps
+          docker compose -f nopcommerce-environment/docker-compose.ci.yml up -d nopcommerce_web
+          docker compose -f nopcommerce-environment/docker-compose.ci.yml ps
 
-      - name: Wait for nopCommerce
+      - name: Wait for CI nopCommerce
         shell: bash
         run: |
           ready=false
 
           for i in {1..60}; do
             if curl --silent --show-error --fail \
-              http://localhost:8080/ \
+              http://localhost:8081/ \
               --output /dev/null; then
               ready=true
               break
@@ -95,7 +116,7 @@ jobs:
 
           if [ "$ready" != "true" ]; then
             echo "nopCommerce did not become ready."
-            docker compose -f nopcommerce-environment/docker-compose.yml logs --no-color
+            docker compose -f nopcommerce-environment/docker-compose.ci.yml logs --no-color
             exit 1
           fi
 
@@ -105,11 +126,22 @@ jobs:
       - name: Docker logs
         if: failure()
         run: |
-          docker compose -f nopcommerce-environment/docker-compose.yml logs --no-color
+          docker compose -f nopcommerce-environment/docker-compose.ci.yml logs --no-color || true
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload Playwright HTML report
         if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+          if-no-files-found: warn
+
+      - name: Upload Playwright test results and traces
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 30
+          if-no-files-found: warn
