@@ -23,6 +23,8 @@ services:
     container_name: nopcommerce_ci_web
     ports:
       - "8081:80"
+    volumes:
+      - ./plugins.json:/app/App_Data/plugins.json
     environment:
       ConnectionStrings__ConnectionString: "Data Source=nopcommerce_database;Initial Catalog=nopcommerce_ci_ready;Integrated Security=False;Persist Security Info=False;User ID=sa;Password=${MSSQL_SA_PASSWORD};Trust Server Certificate=True"
     depends_on:
@@ -32,5 +34,3 @@ services:
 
 volumes:
   ci_sql_data:
-
-
