@@ -1,0 +1,34 @@
+﻿{
+  "InstalledPluginNames": [
+    "Obsolete field, using only for compatibility"
+  ],
+  "InstalledPlugins": [
+    {
+      "SystemName": "Payments.PayPalCommerce",
+      "Version": "4.90.20"
+    },
+    {
+      "SystemName": "Payments.CheckMoneyOrder",
+      "Version": "4.90.1"
+    },
+    {
+      "SystemName": "Misc.Zettle",
+      "Version": "4.90.5"
+    },
+    {
+      "SystemName": "Payments.Manual",
+      "Version": "4.90.1"
+    },
+    {
+      "SystemName": "Misc.WebApi.Frontend",
+      "Version": "4.90.1"
+    },
+    {
+      "SystemName": "Shipping.FixedByWeightByTotal",
+      "Version": "4.90.5"
+    }
+  ],
+  "PluginNamesToUninstall": [],
+  "PluginNamesToDelete": [],
+  "PluginNamesToInstall": []
+}

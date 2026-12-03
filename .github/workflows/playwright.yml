@@ -1,4 +1,4 @@
-name: Playwright Tests
+﻿name: Playwright Tests
 
 on:
   push:
@@ -123,8 +123,28 @@ jobs:
             exit 1
           fi
 
+      - name: Checkout alone (isolation check)
+        run: npx playwright test tests/ui/checkout --project=chromium --retries=0
+        continue-on-error: true
+
       - name: Run Playwright tests
         run: npx playwright test
+
+      - name: Dump runtime state
+        if: always()
+        shell: bash
+        run: |
+          q() { docker exec nopcommerce_ci_database /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d nopcommerce_ci_ready -W -Q "$1"; }
+          echo "== Settings (shipping/fixed) =="
+          q "SELECT Name, Value FROM Setting WHERE Name LIKE '%shipping%' OR Name LIKE '%fixed%' ORDER BY Name"
+          echo "== ShippingMethod =="
+          q "SELECT * FROM ShippingMethod"
+          echo "== Country restrictions =="
+          q "SELECT COUNT(*) FROM ShippingMethodCountryMapping"
+          echo "== Log (last 30) =="
+          q "SELECT TOP 30 CreatedOnUtc, LogLevelId, ShortMessage FROM [Log] ORDER BY Id DESC"
+          echo "== plugins.json =="
+          docker exec nopcommerce_ci_web cat /app/App_Data/plugins.json || true
 
       - name: Docker logs
         if: failure()
