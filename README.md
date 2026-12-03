@@ -1,312 +1,290 @@
 # QA Automation Playwright Framework
 
-**A maintainable UI and API test automation framework for e-commerce applications, built with JavaScript, Playwright Test, and Docker.**
+A UI and API test automation framework for an e-commerce application built with **JavaScript**, **Playwright Test**, and **Docker**. The project focuses on validating critical e-commerce workflows, business rules, API behavior, and cross-browser compatibility.
 
-<p align="center">
-  <a href="https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework">
-    <img src="https://img.shields.io/badge/Project-Playwright%20Automation-2EAD33?logo=playwright&logoColor=white" alt="Playwright Automation"/>
-  </a>
-  <img src="https://img.shields.io/badge/Language-JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Playwright-Test%20Automation-2EAD33?logo=playwright&logoColor=white" alt="Playwright"/>
-  <img src="https://img.shields.io/badge/Environment-Docker-2496ED?logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions"/>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework/actions/workflows/playwright.yml">
-    <img src="https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework/actions/workflows/playwright.yml/badge.svg?branch=main" alt="Playwright Tests"/>
-  </a>
-</p>
-
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#test-coverage">Test Coverage</a> ·
-  <a href="#getting-started">Getting Started</a> ·
-  <a href="#ci-cd">CI/CD</a> ·
-  <a href="#roadmap">Roadmap</a>
-</p>
+[![Playwright](https://img.shields.io/badge/Playwright-Test%20Automation-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Docker](https://img.shields.io/badge/Docker-Containerized%20Environment-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
+[![Playwright Tests](https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework/actions/workflows/playwright.yml/badge.svg)](https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework/actions/workflows/playwright.yml)
 
 ---
 
-## Overview
+## Project Overview
 
-This project is a practical QA Automation Engineering initiative focused on designing, implementing, and maintaining automated tests for a local [nopCommerce](https://www.nopcommerce.com/) e-commerce application.
+This project implements an automated testing framework for a nopCommerce e-commerce application.
 
-It applies software testing principles throughout the automation lifecycle:
+It covers essential customer-facing workflows and backend API operations, with a focus on maintainability, reusable test components, and reliable test execution.
 
-**Product Discovery → Requirements Analysis → Test Strategy → Test Design → Automation Architecture → Test Execution → Reporting → Maintenance**
+The framework combines:
 
-The framework uses JavaScript and Playwright Test for UI and API automation. Docker provides a controlled local application environment backed by SQL Server, while GitHub Actions supports automated CI execution.
+- UI automation using Playwright.
+- API testing using Playwright API capabilities.
+- Page Object Model (POM) for reusable UI interactions.
+- Data-driven testing for selected product scenarios.
+- Docker-based application and database environment.
+- GitHub Actions for continuous integration.
 
-The objective is to validate critical e-commerce workflows, API behavior, and business rules through maintainable and reusable automated tests.
+## Objectives
 
-## The Problem
+The main objectives of this project are to:
 
-Reliable test automation requires more than writing browser scripts.
-
-- **Unreliable external environments:** CAPTCHA challenges and access restrictions can interfere with automation against public demo websites.
-- **Poor maintainability:** duplicated test logic makes selector and workflow changes expensive.
-- **Business-critical functionality:** authentication, product configuration, and cart calculations require meaningful assertions.
-- **API reliability:** application endpoints need validation beyond browser-level checks.
-- **Test debugging:** failures need reproducible conditions and useful execution evidence.
-- **Framework scalability:** tests, page interactions, configuration, and test data should have clearly separated responsibilities.
-
-## The Solution
-
-The project addresses these challenges through a structured automation framework and a controlled local test environment.
-
-| Challenge | Engineering approach |
-|---|---|
-| External demo restrictions | Run nopCommerce locally using Docker |
-| Duplicated UI interactions | Apply the Page Object Model (POM) |
-| Difficult-to-maintain tests | Separate test scenarios from page interactions |
-| E-commerce business rules | Validate product options, quantities, and cart calculations |
-| API behavior | Organize API tests by resource |
-| Growing test scope | Structure tests by feature and responsibility |
-| Repeated execution | Automate test execution through GitHub Actions |
-| Failure investigation | Generate Playwright HTML reports and execution artifacts |
-
-**Engineering principle:** validate observable application behavior and business outcomes, not simply whether an interaction succeeds.
-
-## Framework Demo
-
-A representative execution GIF is planned but has not yet been added.
-
-The intended demonstration will show a real browser execution against the local nopCommerce application, including a representative product workflow and the resulting test execution.
-
-The recording will be added after it has been captured and verified.
+- Automate critical e-commerce user journeys.
+- Validate expected application behavior and business rules.
+- Test API endpoints, filtering, pagination, and error responses.
+- Execute UI tests across Chromium, Firefox, and WebKit.
+- Organize automation code using reusable components.
+- Run automated tests in a Docker-based CI environment.
+- Generate test reports and diagnostic artifacts.
 
 ## Technology Stack
 
-| Technology | Role in the project |
+| Technology | Purpose |
 |---|---|
-| JavaScript | Automation language |
-| Node.js | Runtime and dependency management |
-| Playwright Test | UI automation, API testing, assertions, and test runner |
-| Page Object Model | Reusable UI interaction layer |
-| nopCommerce | Application under test |
-| Docker | Local application environment |
+| JavaScript | Programming language |
+| Playwright Test | UI and API automation |
+| Node.js | JavaScript runtime |
+| Page Object Model | UI test architecture |
+| Docker Compose | Application and database environment |
 | SQL Server | Application database |
-| Git and GitHub | Version control and collaboration |
-| GitHub Actions | Continuous integration |
+| GitHub Actions | CI/CD automation |
+| Git | Version control |
 
-## Architecture
+## Framework Architecture
 
-The framework separates test scenarios, reusable page interactions, API test execution, configuration, and supporting documentation.
+The framework follows a modular structure that separates test specifications, page objects, fixtures, test data, and environment configuration.
 
-### Repository structure
+### Design Principles
 
-The following structure reflects the tracked project files:
+- **Separation of concerns:** Test scenarios are separated from page interaction logic.
+- **Reusability:** Common UI operations are organized into Page Object classes.
+- **Maintainability:** Test files are grouped by feature and API resource.
+- **Data-driven testing:** Selected scenarios validate different product configurations.
+- **Independent execution:** UI and API tests can be executed separately.
+- **Debuggability:** Playwright traces, HTML reports, and CI artifacts support investigation.
+
+## Project Structure
 
 ```text
 QA-Automation-Playwright-Framework/
-│
-├── .github/
-│   ├── scripts/
-│   │   ├── decrypt-backup.js
-│   │   ├── Decrypt-Backup.ps1
-│   │   └── Encrypt-Backup.ps1
-│   └── workflows/
-│       └── playwright.yml
-│
-├── docs/
-│   ├── Api/
-│   │   ├── API-Exploration-Findings.md
-│   │   └── API-Test-Cases.md
-│   │
-│   ├── Automation-Architecture/
-│   │   └── automation-architecture.md
-│   │
-│   ├── Requirements/
-│   │   ├── Requirements Baseline.md
-│   │   └── Requirements Template.md
-│   │
-│   ├── Test_Design/
-│   │   └── Test_Design.md
-│   │
-│   ├── Test_Strategy/
-│   │   └── Test-strategy.md
-│   │
-│   └── product-discovery/
-│       ├── actors.md
-│       ├── admin-modules.md
-│       ├── Business-Critical Flows.md
-│       ├── frontend-modules.md
-│       ├── Integrations-External Dependencies.md
-│       ├── main-business-workflows.md
-│       ├── product-overview.md
-│       ├── Risks-Constraints.md
-│       └── Testable Areas.md
-│
-├── fixtures/
-│   └── api.fixture.js
-│
-├── pages/
-│   ├── CartPage.js
-│   ├── CheckoutPage.js
-│   ├── LoginPage.js
-│   ├── ProductPage.js
-│   ├── RegistrationPage.js
-│   ├── SearchPage.js
-│   └── WishlistPage.js
-│
-├── tests/
-│   ├── API/
-│   │   ├── categories/
-│   │   │   └── CategoriesTest.spec.js
-│   │   ├── customers/
-│   │   │   └── CustomersTest.spec.js
-│   │   ├── logs/
-│   │   │   └── LogsTest.spec.js
-│   │   ├── manufacturers/
-│   │   │   └── ManufacturersTest.spec.js
-│   │   ├── orders/
-│   │   │   └── OrdersTest.spec.js
-│   │   ├── products/
-│   │   │   └── ProductsTest.spec.js
-│   │   └── shipments/
-│   │       └── ShipmentsTest.spec.js
-│   │
-│   └── ui/
-│       ├── cart/
-│       │   ├── CartQuantityTest.spec.js
-│       │   └── CartTest.spec.js
-│       ├── checkout/
-│       │   └── CheckoutTest.spec.js
-│       ├── home.spec.js
-│       ├── login/
-│       │   └── LoginTest.spec.js
-│       ├── product/
-│       │   └── ProductTest.spec.js
-│       ├── registration/
-│       │   └── RegistrationTest.spec.js
-│       ├── search/
-│       │   └── SearchTest.spec.js
-│       └── wishlist/
-│           └── WishlistTest.spec.js
-│
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── playwright.config.js
-└── README.md
-```
+|-- .github/
+|   |-- scripts/
+|   |   |-- Decrypt-Backup.ps1
+|   |   |-- Encrypt-Backup.ps1
+|   |   |-- decrypt-backup.js
+|   |-- workflows/
+|       |-- playwright.yml
+|-- .vscode/
+|   |-- settings.json
+|-- docs/
+|   |-- Api/
+|   |   |-- API-Exploration-Findings.md
+|   |   |-- API-Test-Cases.md
+|   |-- Automation-Architecture/
+|   |   |-- automation-architecture.md
+|   |-- Requirements/
+|   |   |-- Requirements Baseline.md
+|   |   |-- Requirements Template.md
+|   |-- Test_Design/
+|   |   |-- Test_Design.md
+|   |-- Test_Strategy/
+|   |   |-- Test-strategy.md
+|   |-- product-discovery/
+|       |-- Business-Critical Flows.md
+|       |-- Integrations-External Dependencies.md
+|       |-- Risks-Constraints.md
+|       |-- Testable Areas.md
+|       |-- actors.md
+|       |-- admin-modules.md
+|       |-- frontend-modules.md
+|       |-- main-business-workflows.md
+|       |-- product-overview.md
+|-- fixtures/
+|   |-- api.fixture.js
+|-- nopcommerce-environment/
+|   |-- docker-compose.ci.yml
+|   |-- docker-compose.test.yml
+|   |-- docker-compose.yml
+|   |-- plugins.json
+|-- pages/
+|   |-- CartPage.js
+|   |-- CheckoutPage.js
+|   |-- LoginPage.js
+|   |-- ProductPage.js
+|   |-- RegistrationPage.js
+|   |-- SearchPage.js
+|   |-- WishlistPage.js
+|-- test-data/
+|   |-- userData.js
+|-- tests/
+|   |-- API/
+|   |   |-- categories/CategoriesTest.spec.js
+|   |   |-- customers/CustomersTest.spec.js
+|   |   |-- logs/LogsTest.spec.js
+|   |   |-- manufacturers/ManufacturersTest.spec.js
+|   |   |-- orders/OrdersTest.spec.js
+|   |   |-- products/ProductsTest.spec.js
+|   |   |-- shipments/ShipmentsTest.spec.js
+|   |-- ui/
+|       |-- cart/
+|       |   |-- CartQuantityTest.spec.js
+|       |   |-- CartTest.spec.js
+|       |-- checkout/CheckoutTest.spec.js
+|       |-- home.spec.js
+|       |-- login/LoginTest.spec.js
+|       |-- product/ProductTest.spec.js
+|       |-- registration/RegistrationTest.spec.js
+|       |-- search/SearchTest.spec.js
+|       |-- wishlist/WishlistTest.spec.js
+|-- .env.example
+|-- .gitignore
+|-- package.json
+|-- package-lock.json
+|-- playwright.config.js
+|-- README.md
 
-The local `nopcommerce-environment/` directory contains environment configuration and database-related files. Local configuration and backup files are excluded from Git where appropriate.
-
-### Design principles
-
-- **Separation of concerns:** test scenarios and page interactions have distinct responsibilities.
-- **Reusability:** shared page methods reduce unnecessary duplication.
-- **Readability:** tests describe user behavior and expected outcomes.
-- **Maintainability:** centralized page interactions make UI changes easier to manage.
-- **Extensibility:** UI and API tests are organized so additional coverage can be introduced incrementally.
 
 ## Test Coverage
 
-The framework currently covers critical e-commerce user journeys and selected API resources.
+The framework currently contains **48 unique test cases**, resulting in **78 test executions** across UI and API testing.
 
-### UI automation
+### UI Testing
 
-| Area | Validation objective |
+UI tests validate critical customer-facing workflows.
+
+| Area | Covered scenarios |
 |---|---|
-| Home page | Verify navigation and page title |
-| Registration | Validate customer registration |
-| Login | Validate authentication behavior |
-| Product details | Verify product information and configuration |
-| Product attributes | Validate option selection and price changes |
-| Shopping cart | Validate added products, quantities, and subtotals |
-| Checkout | Validate checkout workflow |
-| Search | Validate product search behavior |
-| Wishlist | Validate wishlist navigation and interactions |
+| Home | Home page loading |
+| Registration | Successful user registration |
+| Login | Valid login, invalid credentials, logout |
+| Product | Product details and product configuration |
+| Cart | Removing products and updating quantities |
+| Checkout | Configured product checkout workflow |
+| Search | Product search and no-results behavior |
+| Wishlist | Adding configured products to wishlist |
 
-### API automation
+UI tests are configured to run against:
 
-| API resource | Validation objective |
-|---|---|
-| Categories | Validate category endpoint behavior |
-| Customers | Validate customer endpoint behavior |
-| Logs | Validate log endpoint behavior |
-| Manufacturers | Validate manufacturer endpoint behavior |
-| Orders | Validate order endpoint behavior |
-| Products | Validate product endpoint behavior |
-| Shipments | Validate shipment endpoint behavior |
+- Chromium
+- Firefox
+- WebKit
 
-### Verified execution results
+The UI suite contains 15 distinct test cases. Running these tests across Chromium, Firefox, and WebKit produces 45 UI test executions.
 
-The following full-suite execution has been verified:
+### API Testing
 
-| Test group | Result |
+API tests validate the following resources:
+
+| API Resource | Test Cases |
 |---|---:|
-| UI executions — Chromium | 15 passed |
-| UI executions — Firefox | 15 passed |
-| UI executions — WebKit | 15 passed |
-| API tests | 33 passed |
-| **Total** | **78 passed** |
+| Categories | 5 |
+| Customers | 4 |
+| Logs | 6 |
+| Manufacturers | 3 |
+| Orders | 5 |
+| Products | 5 |
+| Shipments | 5 |
+| **Total** | **33** |
 
-The three UI browser projects account for 45 executions of the UI test suite. The API suite accounts for 33 tests.
+Coverage includes:
 
-**Verified result: 78 passed, 0 failed** in the recorded full-suite execution.
+- Retrieving resources.
+- Retrieving individual records by ID.
+- Filtering and pagination.
+- Price-range and keyword filtering.
+- Validation of invalid input.
+- Expected empty results.
+- Handling non-existing resources.
 
-These figures describe the verified execution, not a claim that every possible business scenario or boundary condition has been automated.
+## Verified Test Execution
 
-### Example: Business rule validation
+The latest reported full GitHub Actions execution completed successfully.
 
-Consider a product configuration with an expected unit price of `$285`.
-
-For a quantity of two:
+| Test Group | Executions | Result |
+|---|---:|---|
+| Chromium UI | 15 | Passed |
+| Firefox UI | 15 | Passed |
+| WebKit UI | 15 | Passed |
+| API | 33 | Passed |
+| **Total** | **78** | **Passed** |
 
 ```text
-Expected subtotal = 285 × 2 = $570
+Running 78 tests using 1 worker
+
+78 passed (2.8m)
 ```
 
-An automated test should compare the application's actual result against the expected value, using the correct product options, quantity, and pricing rules.
+**Result: 78 passed, 0 failed.**
 
-This validates business behavior rather than merely checking that the Add to Cart interaction succeeds.
+These results represent the current automated test suite, not complete coverage of every possible application scenario.
 
-## Local Test Environment
+## Business Rule Validation
 
-### Why Docker?
+The framework includes product configuration and cart validation.
 
-The public nopCommerce demo presented CAPTCHA and access-related obstacles during browser automation.
+One example is the Build Your Own Computer product scenario.
 
-To obtain greater control over the application environment, the project uses a locally hosted nopCommerce instance with a SQL Server database running in Docker.
+The test validates selected product attributes, expected pricing, quantity, and cart subtotal.
 
-**Local environment**
+Example expected calculation:
 
-- Application: nopCommerce
-- Local application URL: `http://127.0.0.1:8080` (subject to the configured `BASE_URL`)
-- Database: SQL Server
-- Environment management: Docker
+| Item | Expected value |
+|---|---:|
+| Configured unit price | $285 |
+| Quantity | 2 |
+| Expected subtotal | $570 |
 
-Docker provides environment isolation and repeatability, but does not automatically guarantee deterministic tests. Consistent test data, configuration, and test isolation remain important.
+This helps verify that product configuration and cart calculations behave as expected.
+
+## Test Environment
+
+The project uses a Docker-based nopCommerce environment with SQL Server.
+
+The local application is configured to use:
+
+```text
+http://127.0.0.1:8080
+```
+
+The base URL can be overridden using the `BASE_URL` environment variable.
+
+The CI environment uses a separate Docker Compose configuration and application port.
+
+## Playwright Configuration
+
+The framework uses the following execution settings:
+
+- **Browser projects:** Chromium, Firefox, and WebKit for UI tests, plus a separate API project.
+- **Workers:** 1, with fully parallel execution disabled.
+- **Retries:** 0 locally and 2 in CI.
+- **Reporter:** HTML.
+- **Trace:** Captured on the first retry.
 
 ## Getting Started
 
 ### Prerequisites
 
-Install:
+Install the following tools:
 
-- [Node.js](https://nodejs.org/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [Git](https://git-scm.com/)
-
-The local nopCommerce application and its database must be running before executing UI tests.
+- Node.js (LTS recommended)
+- npm
+- Git
+- Docker Desktop
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework.git
+```
 
+```bash
 cd QA-Automation-Playwright-Framework
 ```
 
-### 2. Install project dependencies
+### 2. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Install Playwright browsers
@@ -315,141 +293,197 @@ npm install
 npx playwright install
 ```
 
-On Linux CI environments, additional browser system dependencies may be required.
+On Linux CI environments, browser dependencies can be installed using:
 
-### 4. Start and verify the application
+```bash
+npx playwright install --with-deps
+```
 
-Start the local nopCommerce Docker environment using the project's environment configuration.
+### 4. Configure environment variables
 
-Verify that the application is accessible at the configured local URL.
+Create your local `.env` file from the example:
 
-The default Playwright `baseURL` should match the local environment. It can also be overridden through the `BASE_URL` environment variable.
+```powershell
+Copy-Item .env.example .env
+```
 
-### 5. Execute the tests
+Set the required `MSSQL_SA_PASSWORD` value in `.env` before starting Docker.
 
-Run the complete suite:
+Do not commit real credentials or secret values.
+
+### 5. Start the local Docker environment
+
+```bash
+docker compose --env-file .env -p nopcommerce-local -f nopcommerce-environment/docker-compose.yml up -d
+```
+
+Wait until the application is ready before running UI tests.
+
+The default local application URL is:
+
+```text
+http://127.0.0.1:8080
+```
+
+## Running Tests
+
+### Run the complete test suite
 
 ```bash
 npx playwright test
 ```
 
-Run UI tests in a specific browser project:
+### Run UI tests
+
+```bash
+npx playwright test tests/ui
+```
+
+### Run API tests
+
+```bash
+npx playwright test tests/API
+```
+
+### Run UI tests in a specific browser
 
 ```bash
 npx playwright test --project=chromium
+```
+
+```bash
 npx playwright test --project=firefox
+```
+
+```bash
 npx playwright test --project=webkit
 ```
 
-Run API tests:
-
-```bash
-npx playwright test --project=api
-```
-
-Run tests with the browser visible:
+### Run tests in headed mode
 
 ```bash
 npx playwright test --headed
 ```
 
-Open the HTML report after an execution:
+### List discovered tests without executing them
+
+```bash
+npx playwright test --list
+```
+
+### View the HTML report
 
 ```bash
 npx playwright show-report
 ```
 
-**Important:** Playwright test execution does not automatically start Docker containers or initialize the application database. The required environment must be prepared separately.
+## Continuous Integration (CI/CD)
 
-## CI/CD
+The project uses GitHub Actions to automate test execution on pushes and pull requests targeting the `main` and `master` branches.
 
-The project uses GitHub Actions to automate test execution.
-
-The workflow is defined in:
+Workflow file:
 
 ```text
 .github/workflows/playwright.yml
 ```
 
-The CI pipeline integrates the application environment with Playwright test execution and collects test reports and failure artifacts.
+### CI Pipeline Overview
 
-### Verified CI result
+The workflow performs the following operations:
 
-GitHub Actions Run **#132**, on the `main` branch after the project merge, completed successfully:
+1. Checks out the repository.
+2. Sets up Node.js.
+3. Installs project dependencies.
+4. Installs Playwright browsers and required system dependencies.
+5. Downloads the encrypted database backup.
+6. Verifies the backup checksum.
+7. Decrypts the backup using a GitHub Actions secret.
+8. Starts the SQL Server container.
+9. Restores the database for CI testing.
+10. Starts the nopCommerce application.
+11. Checks application readiness.
+12. Runs the checkout isolation check.
+13. Executes the complete Playwright test suite.
+14. Collects diagnostic information when needed.
+15. Uploads the HTML report and test artifacts.
 
-- UI and API test execution completed.
-- All 78 tests passed.
-- No failed tests were reported in that run.
+The checkout isolation check is configured with `continue-on-error: true`. It is a diagnostic check and does not determine the overall CI job result by itself. The complete Playwright test suite runs in the following step.
 
-This confirms that the framework has been executed successfully in the GitHub Actions environment, in addition to local test execution.
+### CI Security
 
-The workflow remains subject to future maintenance as application dependencies, browser versions, and test coverage evolve.
+Sensitive configuration is handled through GitHub Actions Secrets.
 
-## Test Strategy and Quality Engineering
+The workflow uses:
 
-The project follows a testing lifecycle that connects test design with automation implementation.
+- `MSSQL_SA_PASSWORD`
+- `BACKUP_ENCRYPTION_KEY`
 
-- Product discovery and requirements analysis
-- Risk-based testing and prioritization
-- Test strategy and scenario design
-- Identification of critical customer journeys
-- Test data and environment planning
-- Defect investigation and failure analysis
-- Automation architecture and maintainability
-- Validation of functional behavior and business rules
-- UI and API test execution
-- CI feedback and reporting
+Secret values are not stored in the repository.
 
-The objective is to build automation around meaningful quality risks rather than simply maximizing the number of test scripts.
+### Test Artifacts
+
+The workflow uploads:
+
+- Playwright HTML report.
+- Test results and diagnostic artifacts.
+
+Artifacts are configured with a 30-day retention period.
+
+## Test Documentation
+
+The `docs/` directory contains supporting QA documentation, including:
+
+- Product overview and discovery.
+- Application actors and modules.
+- Business-critical workflows.
+- Testable areas.
+- Risks and external dependencies.
+- Requirements baseline.
+- Test strategy and test design.
+- API exploration findings and API test cases.
+- Automation architecture.
+
+This documentation supports the test automation work with a structured QA approach.
 
 ## Roadmap
 
-The roadmap reflects the current state of the project and the next areas of improvement.
+### Implemented
 
-### Completed and verified
+- [x] Playwright project setup.
+- [x] UI automation using Page Object Model.
+- [x] API automation.
+- [x] Cross-browser test configuration.
+- [x] Data-driven product scenarios.
+- [x] Docker-based test environment.
+- [x] GitHub Actions CI workflow.
+- [x] Encrypted database backup handling in CI.
+- [x] HTML reporting and test artifacts.
+- [x] Successful full-suite CI execution.
 
-- [x] Product discovery and requirements analysis
-- [x] Initial test strategy and test design
-- [x] Local nopCommerce environment using Docker
-- [x] Initial Playwright UI automation and Page Objects
-- [x] API automation across seven API resources
-- [x] Chromium, Firefox, and WebKit UI execution
-- [x] Full-suite execution with 78 passing tests
-- [x] GitHub Actions workflow execution verified on `main`
-- [x] CI test report and failure-artifact collection
+### Future Improvements
 
-### Future improvements
-
-- [ ] Expand negative and boundary-value scenarios
-- [ ] Extend checkout and e-commerce business-rule coverage
-- [ ] Improve reusable fixtures and environment configuration
-- [ ] Expand API assertions and negative-response validation
-- [ ] Improve reporting and failure diagnostics
-- [ ] Capture and publish a representative test execution GIF
-- [ ] Document additional verified test results and maintenance practices
-
-Checklist items should only be marked complete once the corresponding implementation has been verified.
+- [ ] Expand UI and API scenario coverage.
+- [ ] Add more negative and boundary-value scenarios.
+- [ ] Improve test data management and isolation.
+- [ ] Add additional accessibility checks.
+- [ ] Improve reporting and failure diagnostics.
+- [ ] Add visual regression testing where appropriate.
 
 ## Project Status
 
-**Status: Active development — core automation and CI pipeline verified.**
+**Core Framework Implemented — Ongoing Improvements.**
 
-The project has an implemented UI and API automation framework, a Docker-based local application environment, and a GitHub Actions pipeline with a verified full-suite execution of 78 passing tests.
+The core UI and API automation framework is implemented, and the Docker-based CI pipeline has successfully executed the current suite of 48 unique test cases across 78 test executions.
 
-Further work is focused on expanding scenario coverage, strengthening negative and boundary-value validation, improving maintainability, and documenting representative executions.
-
-The project is not presented as complete: its purpose is to demonstrate an evolving, practical approach to QA Automation Engineering.
+Further improvements will focus on expanding coverage, improving maintainability, and strengthening test diagnostics.
 
 ## Author
 
 **Ali Ennadafy**
 
-QA Automation | Software Testing | JavaScript | Playwright
+Junior QA Automation Engineer
 
-- **GitHub Profile:** [Ali-Ennadafy](https://github.com/Ali-Ennadafy)
-- **Project Repository:** [QA-Automation-Playwright-Framework](https://github.com/Ali-Ennadafy/QA-Automation-Playwright-Framework)
-- **Portfolio:** [ali-ennadafy-portfolio.netlify.app](https://ali-ennadafy-portfolio.netlify.app)
+- GitHub: [Ali-Ennadafy](https://github.com/Ali-Ennadafy)
+- LinkedIn: [Ali Ennadafy](https://www.linkedin.com/in/ali-ennadafy/)
 
----
-
-*Built to apply software testing principles and develop practical skills in maintainable test automation engineering.*
+*This project is developed as a practical QA Automation portfolio project, demonstrating test design, UI and API automation, framework organization, and CI/CD integration.*
